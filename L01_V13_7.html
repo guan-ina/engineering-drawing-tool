@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V13.6 燈具外觀與螺紋模擬器 | Exterior Simulator</title>
+<title>V13.7 燈具外觀與螺紋模擬器 | Exterior Simulator</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans TC",Arial,sans-serif;color:#172536;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:#173451;color:white;padding:19px 26px}h1{font-size:22px;margin:0 0 6px}header p{margin:0;color:#d6e4ef;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:1700px;margin:auto;padding:18px}.panel{background:white;border:1px solid #dce5ef;border-radius:12px;padding:18px;min-width:0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:19px 0 9px;border-bottom:1px solid #e5eaf0;padding-bottom:7px}.field{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:9px;margin:8px 0}.field label{font-size:12px;line-height:1.5}.field input{width:100%;border:1px solid #bccbd9;border-radius:6px;padding:8px;font-size:14px;font-variant-numeric:tabular-nums}.field input:focus{outline:2px solid #70a9e5}.field small{display:block;color:#687b90;font-size:11px}.derived{background:#eef5fc;border-radius:8px;padding:10px;font-size:13px;margin:8px 0}.derived output{font-weight:700}.notice{font-size:12px;color:#5b6674;line-height:1.7}.warning{background:#fff0f0;border:1px solid #eaa1a1;color:#9c1d1d;padding:11px;border-radius:8px;margin:9px 0;font-size:13px}.ok{background:#edf8f0;border:1px solid #a4d8b0;color:#1c6630;padding:11px;border-radius:8px;margin:9px 0;font-size:13px}.viewgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.view{border:1px solid #e0e6ee;border-radius:9px;padding:10px;min-width:0}.view h3{margin:0 0 8px;border:0}.view svg{display:block;width:100%;height:auto;background:#fbfdff;border-radius:6px}.legend{font-size:12px;color:#566779;line-height:1.7;margin-top:14px}.tag{display:inline-block;background:#e9f3ff;color:#1a5795;border-radius:4px;padding:1px 5px;font-size:11px}footer{max-width:1700px;margin:0 auto;padding:0 20px 24px;font-size:12px;color:#526779}@media(max-width:980px){.layout{grid-template-columns:1fr}.viewgrid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.layout{padding:9px}.panel{padding:12px}.viewgrid{grid-template-columns:1fr}}
 /* Balanced two-panel layout: preview uses the available vertical space. */
@@ -171,8 +171,44 @@
 .exportbar{min-width:0;max-width:100%}
 .exportbar select{min-width:0;max-width:100%}
 .exportbar button{max-width:100%;white-space:normal}
+
+/* V13.7: screen-only embedded workspace; original print rules retained. */
+@media screen {
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ header{flex:none;padding:9px 14px}header h1{font-size:18px;margin:0 0 3px}header p{font-size:11px}
+ .layout{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:8px;gap:8px;grid-template-columns:minmax(0,7fr) minmax(230px,3fr);grid-template-areas:"draw params";align-items:stretch}
+ .layout>.panel{height:100%;min-height:0;padding:10px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ .layout>.panel:first-child{grid-area:params;position:static;max-height:none}
+ .layout>.panel:nth-child(2){grid-area:draw;display:block}
+ .layout>.panel:nth-child(2)>.exportbar{position:sticky;top:-10px;z-index:5;margin:0 0 8px;padding:7px;gap:5px;box-shadow:0 2px 4px #17345118;font-size:12px}
+ .exportbar select,.exportbar button{padding:5px;font-size:12px}.exportbar small{font-size:11px}
+ .layout>.panel:nth-child(2) .viewgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;align-content:start;gap:8px}
+ .viewgrid>.assembly-strip{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ .viewgrid>.part,.viewgrid>.thread-card{grid-column:span 1!important;display:block}
+ .assembly-strip #overview{height:150px!important;width:100%}.assembly-strip #front{height:290px!important;width:100%}
+ .assembly-strip #iso{height:380px!important;flex:none;width:100%}
+ .part-views:not(.extra){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px}
+ .part-views:not(.extra) svg,.part-views:not(.extra) svg[id^="top-"]{height:155px!important;width:100%;max-height:none!important}
+ .part-views.extra svg{height:125px!important;width:100%}
+ .thread-card svg{max-height:230px;width:100%}
+ .view{padding:7px}.dim-caption{min-height:0;padding:6px;font-size:11px;overflow-wrap:anywhere}
+ footer{flex:none;padding:3px 10px;font-size:10px;max-width:none}
+}
+@media screen and (max-width:850px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(210px,32%)}
+ .layout>.panel:nth-child(2) .viewgrid{grid-template-columns:minmax(0,1fr)}
+ .viewgrid>.assembly-strip{grid-template-columns:minmax(0,1fr)!important}
+ .assembly-strip #iso{height:280px!important}
+}
+@media screen and (max-width:600px){
+ body{height:auto;min-height:100dvh;overflow:visible}
+ .layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"params" "draw";flex:none}
+ .layout>.panel:first-child{height:34vh;height:34dvh;min-height:180px}
+ .layout>.panel:nth-child(2){height:65vh;height:65dvh;min-height:300px}
+ header h1{font-size:16px}.exportbar{position:sticky}
+}
 </style></head><body>
-<header><h1>V13.6 燈具外觀與螺紋模擬器 / Provisional Exterior Simulator</h1><p>暫定外觀模擬器：用於檢查參數與比例，不能取代正式工程圖。<br>Provisional exterior simulator: for checking parameters and proportions, not a final engineering drawing.</p></header>
+<header><h1>V13.7 燈具外觀與螺紋模擬器 / Provisional Exterior Simulator</h1><p>暫定外觀模擬器：用於檢查參數與比例，不能取代正式工程圖。<br>Provisional exterior simulator: for checking parameters and proportions, not a final engineering drawing.</p></header>
 <main class="layout"><section class="panel"><h2>參數控制 / Parameters</h2><p class="notice">長度單位：cm（公分）；B7 角度：°（度，約值）。· V12 沿用值可編輯（來源待逐項追溯） · Derived 自動計算。編碼按部件重新排列；BCD 為組裝外觀高度；C5 尾端包含於 C1，組裝時不外露。</p><div id="fields"></div><h3>V13.1 螺紋 / Threads</h3><div id="thread-fields"></div><div id="thread-check" class="notice"></div><button type="button" id="thread-reset">還原螺紋輸入</button><p class="notice">橙色圓滑線為照片外觀參考及間距示意，非真實牙型或精確螺旋投影。人工輸入升角與理論值獨立；修改值均為測試值，不自動升格為人工確認。</p><h3>計算與檢核 / Derived & Validation</h3><div id="derived"></div><div id="alerts" aria-live="polite"></div><p class="notice">已確認 / Confirmed：C 燈柱單側壁厚 0.05 cm（外徑 Ø1.2 cm、內徑 Ø1.1 cm）；C1 總長 29 cm，外露 28 cm；A 採階梯貼合配置（人工選擇②）。</p></section>
 <section class="panel"><h2>外觀預覽 / Exterior Preview</h2>
 <div class="exportbar"><label for="export-view">選擇單張圖面 / Select view</label><select id="export-view"></select><button id="jpeg-btn" type="button">匯出 JPEG</button><button id="jpeg-all" type="button">下載整張圖面總整圖 JPEG</button><button id="pdf-v15" type="button" title="下載固定 V16 單頁 A4 工程圖；不隨目前參數變動">匯出工程圖 PDF</button><small id="export-status" aria-live="polite">以目前參數生成單張高解析圖，含尺寸說明；非 CAD 等比例檔。</small></div><div class="viewgrid">
